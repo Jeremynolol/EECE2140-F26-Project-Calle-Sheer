@@ -3,10 +3,10 @@ then fill it in. This file is not compiled; you may delete it before the
 final submission.
 
 /*
- * Author(s):    [name(s) of the member(s) who wrote this file]
+ * Author(s):    Jeremy Calle / Abdalrhman Sheer
  * Course:       EECE 2140 - Computing Fundamentals for Engineers
  * Semester:     Fall 2026
- * Assignment:   Course Project - [Project Title]
+ * Assignment:   Course Project - Big Money Cardboard
  * File:         [FileName.h or FileName.cpp]
  * Description:  [What this class or file is responsible for, in one to
  *               three sentences.]
