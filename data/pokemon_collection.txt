@@ -1,0 +1,21 @@
+# type|name|set|number|condition|quantity|purchase_each|market_each
+single|Pikachu|Base Set|58|NEAR_MINT|1|12.00|18.00
+single|Charizard|Base Set|4|LIGHTLY_PLAYED|1|220.00|310.00
+single|Bulbasaur|Base Set|44|NEAR_MINT|2|2.00|3.50
+single|Squirtle|Base Set|63|NEAR_MINT|1|3.00|4.25
+single|Blastoise|Base Set|2|PLAYED|1|75.00|92.00
+single|Jigglypuff|Jungle|54|NEAR_MINT|1|1.25|2.00
+single|Eevee|Jungle|51|NEAR_MINT|3|2.50|4.00
+single|Snorlax|Jungle|11|LIGHTLY_PLAYED|1|8.00|11.00
+single|Mewtwo|Base Set|10|NEAR_MINT|1|24.00|30.00
+single|Mew|Promo|8|NEAR_MINT|1|15.00|19.00
+sealed|Pokeball Tin|Modern|0|-|2|20.00|25.00
+sealed|Booster Pack|Base Set|0|-|1|45.00|60.00
+sealed|Elite Trainer Box|Modern|0|-|1|40.00|48.00
+sealed|Collection Box|Modern|0|-|1|25.00|29.00
+single|Charmander|Base Set|46|NEAR_MINT|2|3.00|5.00
+single|Vulpix|Base Set|68|NEAR_MINT|1|1.50|2.25
+single|Psyduck|Base Set|53|NEAR_MINT|1|2.00|2.75
+single|Gengar|Fossil|5|LIGHTLY_PLAYED|1|18.00|23.00
+single|Dragonite|Fossil|4|NEAR_MINT|1|28.00|35.00
+sealed|Mystery Box|Modern|0|-|1|32.00|36.00
