@@ -1,3 +1,12 @@
+/*
+ * Author(s):    Abdalrhman
+ * Course:       EECE 2140 - Computing Fundamentals for Engineers
+ * Semester:    Fall 2026
+ * Assignment:  Course Project - Big Money Cardboard
+ * File:        BudgetAnalyzer.cpp
+ * Description: Implements validation and budget comparisons for purchase options.
+ */
+
 #include "BudgetAnalyzer.h"
 
 namespace pokemon {

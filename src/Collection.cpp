@@ -1,3 +1,12 @@
+/*
+ * Author(s):    Abdalrhman
+ * Course:       EECE 2140 - Computing Fundamentals for Engineers
+ * Semester:    Fall 2026
+ * Assignment:  Course Project - Big Money Cardboard
+ * File:        Collection.cpp
+ * Description: Implements collection file loading, calculations, and report writing.
+ */
+
 #include "Collection.h"
 #include "Collectible.h"
 #include "SingleCard.h"

@@ -1,3 +1,12 @@
+/*
+ * Author(s):    Abdalrhman
+ * Course:       EECE 2140 - Computing Fundamentals for Engineers
+ * Semester:    Fall 2026
+ * Assignment:  Course Project - Big Money Cardboard
+ * File:        SetTracker.cpp
+ * Description: Implements set tracking, completion calculations, and dynamic-array copying.
+ */
+
 #include "SetTracker.h"
 
 namespace pokemon {
