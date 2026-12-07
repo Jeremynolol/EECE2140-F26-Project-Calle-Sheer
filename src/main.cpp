@@ -1,17 +1,17 @@
 /*
- * Full Name(s): [Member 1], [Member 2 or delete]
- * Student ID(s): [ID 1], [ID 2 or delete]
+ * Full Name(s): Jeremy Calle, Abdalrhman Sheer
+ * Student ID(s): [Jeremy's ID], [Abdalrhman's ID]
  * Course:       EECE 2140 - Computing Fundamentals for Engineers
- * Section:      [section]
+ * Section:      [Your section]
  * Semester:     Fall 2026
- * Assignment:   Course Project - [Project Title]
+ * Assignment:   Course Project - Big Money Cardboard
  * File:         main.cpp
- * Compilation:  g++ -std=c++11 -Wall (all .cpp files in src) -o project
- *               (exact command: README.md, Section 3)
- * Description:  [Two or three sentences: what the program does and how
- *               main() starts it.]
+ * Compilation:  g++ -std=c++11 -Wall src/*.cpp -o project
+ * Description:  This program analyzes the value, profitability,
+ *               and set completion of a Pokemon card collection.
+ *               The main function provides a menu that allows
+ *               users to access the different functionalities.
  */
-
 // TODO: Include your own class headers here.
 
 // Keep main() short: create the top-level object(s) and hand the work
