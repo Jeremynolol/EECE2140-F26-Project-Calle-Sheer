@@ -1,0 +1,21 @@
+# type|name|set|number|condition|quantity|purchase_each|market_each
+single|Charizard ex SIR|151|199|NEAR_MINT|1|200.00|292.78
+single|Blastoise ex SIR|151|200|NEAR_MINT|1|75.00|104.02
+single|Venusaur ex SIR|151|198|NEAR_MINT|1|60.00|81.20
+single|Zapdos ex SIR|151|202|MINT|1|45.00|68.52
+single|Alakazam ex SIR|151|201|NEAR_MINT|1|40.00|55.25
+single|Charmander IR|151|168|NEAR_MINT|1|40.00|76.50
+single|Squirtle IR|151|170|NEAR_MINT|1|45.00|81.05
+sealed|151 Booster Bundle|151|0|-|2|26.99|164.48
+sealed|151 Elite Trainer Box|151|0|-|1|49.99|486.75
+sealed|151 Ultra Premium Collection|151|0|-|1|119.99|806.96
+single|Mew ex SIR|30th Celebration|152|NEAR_MINT|1|55.00|70.65
+single|Mewtwo ex SIR|30th Celebration|151|NEAR_MINT|1|30.00|38.81
+single|Greninja ex SIR|30th Celebration|148|NEAR_MINT|1|12.00|14.92
+single|Mew ex Futuristic Rare|30th Celebration|158|MINT|1|30.00|38.57
+single|Mewtwo ex Futuristic Rare|30th Celebration|157|NEAR_MINT|1|20.00|25.93
+single|Gengar ex SIR|30th Celebration|154|NEAR_MINT|1|45.00|58.63
+single|Pikachu ex SIR|30th Celebration|150|NEAR_MINT|1|35.00|46.62
+sealed|Day Espeon UPC|30th Celebration|0|-|1|250.00|296.55
+sealed|Night Umbreon UPC|30th Celebration|0|-|2|250.00|304.83
+sealed|30th Booster Bundle|30th Celebration|0|-|2|29.99|63.63

@@ -1,12 +1,12 @@
 /*
  * Full Name(s): Jeremy Calle, Abdalrhman Sheer
- * Student ID(s): [Jeremy's ID], [Abdalrhman's ID]
+ * Student ID(s): Jeremy 002581809, Abdalrhman 002576282
  * Course:       EECE 2140 - Computing Fundamentals for Engineers
- * Section:      [Your section]
+ * Section:      7
  * Semester:     Fall 2026
  * Assignment:   Course Project - Big Money Cardboard
  * File:         main.cpp
- * Compilation:  g++ -std=c++11 -Wall src/*.cpp -o project
+* Compilation: See README.md for instructions.
  * Description:  This program analyzes the value, profitability,
  *               and set completion of a Pokemon card collection.
  *               The main function provides a menu that allows
