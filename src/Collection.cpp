@@ -1,3 +1,12 @@
+/*
+ * Author(s):    Abdalrhman
+ * Course:       EECE 2140 - Computing Fundamentals for Engineers
+ * Semester:    Fall 2026
+ * Assignment:  Course Project - Big Money Cardboard
+ * File:        Collection.cpp
+ * Description: Implements collection file loading, calculations, and report writing.
+ */
+
 #include "Collection.h"
 #include "Collectible.h"
 #include "SingleCard.h"
@@ -15,6 +24,7 @@ namespace {
 bool readPrice(const std::string& text, double& value) {
     std::istringstream input(text);
     input >> value;
+    // Accept a price only when the entire field is a valid nonnegative number.
     return input && input.peek() == std::char_traits<char>::eof() &&
            std::isfinite(value) && value >= 0.0;
 }
@@ -43,6 +53,7 @@ bool Collection::loadFromFile(const std::string& filename) {
         std::cerr << "Could not open collection file: " << filename << '\n';
         return false;
     }
+    // Stage records first so an invalid file cannot replace the current collection.
     std::vector<Collectible*> loaded;
     std::vector<CardInfo> infoList;
     std::string line;
@@ -69,6 +80,7 @@ bool Collection::loadFromFile(const std::string& filename) {
             for (std::size_t i = 0; i < loaded.size(); ++i) delete loaded[i];
             return false;
         }
+        // Build the right derived type; virtual functions handle its valuation.
         Collectible* item = 0;
         if (type == "single") {
             Condition condition;
@@ -98,6 +110,7 @@ bool Collection::loadFromFile(const std::string& filename) {
         std::cerr << "Collection file contains no records.\n";
         return false;
     }
+    // Swap in the new records only after the complete file passes validation.
     for (std::size_t i = 0; i < collectibles_.size(); ++i) delete collectibles_[i];
     collectibles_.swap(loaded);
     cardInfo_.swap(infoList);
