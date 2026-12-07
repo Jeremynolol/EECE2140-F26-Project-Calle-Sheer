@@ -4,60 +4,141 @@
  * Semester:    Fall 2026
  * Assignment:  Course Project - Big Money Cardboard
  * File:        SetTracker.cpp
- * Description: Implements set tracking, completion calculations, and dynamic-array copying.
+ * Description: Tracks owned cards with a dynamic array and calculates set completion.
  */
 
 #include "SetTracker.h"
 
 namespace pokemon {
+
 SetTracker::SetTracker(const std::string& name, int total)
-    : setName_(name), totalCards_(total > 0 ? total : 0),
-      owned_(totalCards_ > 0 ? new bool[totalCards_] : 0), ownedCount_(0) {
-    // Start every card as missing.
-    for (int i = 0; i < totalCards_; ++i) owned_[i] = false;
+{
+    setName_ = name;
+
+    if (total > 0)
+        totalCards_ = total;
+    else
+        totalCards_ = 0;
+
+    ownedCount_ = 0;
+
+    if (totalCards_ > 0)
+        owned_ = new bool[totalCards_];
+    else
+        owned_ = 0;
+
+    // Start with every card marked as missing.
+    for (int i = 0; i < totalCards_; i++)
+        owned_[i] = false;
 }
+
 SetTracker::SetTracker(const SetTracker& other)
-    : setName_(other.setName_), totalCards_(other.totalCards_),
-      owned_(totalCards_ > 0 ? new bool[totalCards_] : 0), ownedCount_(other.ownedCount_) {
-    // Copy the array so each tracker can change independently.
-    for (int i = 0; i < totalCards_; ++i) owned_[i] = other.owned_[i];
+{
+    setName_ = other.setName_;
+    totalCards_ = other.totalCards_;
+    ownedCount_ = other.ownedCount_;
+
+    // Give the copy its own array, then copy each card's status.
+    if (totalCards_ > 0) {
+        owned_ = new bool[totalCards_];
+        for (int i = 0; i < totalCards_; i++)
+            owned_[i] = other.owned_[i];
+    } else {
+        owned_ = 0;
+    }
 }
-SetTracker& SetTracker::operator=(const SetTracker& other) {
+
+SetTracker& SetTracker::operator=(const SetTracker& other)
+{
     if (this != &other) {
-        // Copy before deleting old storage, making assignment safe for self-use.
-        bool* copy = other.totalCards_ > 0 ? new bool[other.totalCards_] : 0;
-        for (int i = 0; i < other.totalCards_; ++i) copy[i] = other.owned_[i];
+        bool* newOwned = 0;
+
+        // Copy first so assigning an object to itself is safe.
+        if (other.totalCards_ > 0) {
+            newOwned = new bool[other.totalCards_];
+            for (int i = 0; i < other.totalCards_; i++)
+                newOwned[i] = other.owned_[i];
+        }
+
         delete[] owned_;
         setName_ = other.setName_;
         totalCards_ = other.totalCards_;
-        owned_ = copy;
         ownedCount_ = other.ownedCount_;
+        owned_ = newOwned;
     }
+
     return *this;
 }
-SetTracker::~SetTracker() { delete[] owned_; }
-bool SetTracker::addCard(int number) {
-    if (number < 1 || number > totalCards_) return false;
-    // Repeated entries count once toward set completion.
-    if (!owned_[number - 1]) { owned_[number - 1] = true; ++ownedCount_; }
+
+SetTracker::~SetTracker()
+{
+    delete[] owned_;
+}
+
+bool SetTracker::addCard(int number)
+{
+    if (number < 1 || number > totalCards_)
+        return false;
+
+    // Count a card only the first time it is added.
+    if (owned_[number - 1] == false) {
+        owned_[number - 1] = true;
+        ownedCount_++;
+    }
+
     return true;
 }
-bool SetTracker::hasCard(int number) const {
-    return number >= 1 && number <= totalCards_ && owned_[number - 1];
+
+bool SetTracker::hasCard(int number) const
+{
+    if (number < 1 || number > totalCards_)
+        return false;
+
+    return owned_[number - 1];
 }
-int SetTracker::ownedCount() const { return ownedCount_; }
-int SetTracker::totalCards() const { return totalCards_; }
-double SetTracker::completionPercent() const {
-    return totalCards_ == 0 ? 0.0 : 100.0 * ownedCount_ / totalCards_;
+
+int SetTracker::ownedCount() const
+{
+    return ownedCount_;
 }
-int* SetTracker::missingCards(std::size_t& count) const {
+
+int SetTracker::totalCards() const
+{
+    return totalCards_;
+}
+
+double SetTracker::completionPercent() const
+{
+    if (totalCards_ == 0)
+        return 0.0;
+
+    return 100.0 * ownedCount_ / totalCards_;
+}
+
+int* SetTracker::missingCards(std::size_t& count) const
+{
     count = static_cast<std::size_t>(totalCards_ - ownedCount_);
-    if (count == 0) return 0;
-    // Return a separate list so the caller can use it without changing the tracker.
-    int* result = new int[count];
-    std::size_t at = 0;
-    for (int i = 0; i < totalCards_; ++i) if (!owned_[i]) result[at++] = i + 1;
-    return result;
+
+    if (count == 0)
+        return 0;
+
+    // The caller owns this result array and deletes it when finished.
+    int* missing = new int[count];
+    std::size_t position = 0;
+
+    for (int i = 0; i < totalCards_; i++) {
+        if (owned_[i] == false) {
+            missing[position] = i + 1;
+            position++;
+        }
+    }
+
+    return missing;
 }
-const std::string& SetTracker::setName() const { return setName_; }
+
+const std::string& SetTracker::setName() const
+{
+    return setName_;
+}
+
 }
